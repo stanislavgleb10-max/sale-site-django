@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post">
+        {% csrf_token %}
+        <h2>Your profile</h2>
+        <p>Change your name: </p>
+        <!--   тип данних,  название,    значение-->
+        <input type="text" name="name" value="{{user.name}}">
+        <p>Change your surname: </p>
+        <input type="text" name="surname" value="{{user.surname}}">
+        <br> <br>
+        <div align="left">
+            <input type="submit" style="padding: 15px; width:150px ; background-color: rgb(1, 127, 34); border-radius: 40px;" name="Send">
+        </div>
+    </form>
+    <br> <br>
+    <hr> <!-- горизантальная линия -->
+
+    <form action="/account/delete/" method="post"
+    onsubmit="return confirm('Вы точно хотите удалить аккаунт?')">
+        {% csrf_token %}
+        <button type="submit" style="padding: 15px; width:150px ; background-color: rgb(158, 32, 4); border-radius: 40px;">Delete the account</button>
+    </form>
+</body>
+</html>

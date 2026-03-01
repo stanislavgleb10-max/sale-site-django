@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" action=""> 
+        {% csrf_token %}
+        <h2>Entrance</h2>
+        <p>Email: </p>
+        <input type="text" name="email" required><!-- required типо єто надо заполнить 100% -->
+        <p>Password: </p>
+        <input type="password" name="password" required>
+        <input type="submit" name="Send">
+    </form> 
+</body>
+</html>

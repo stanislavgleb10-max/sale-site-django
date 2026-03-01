@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Профиль</h2>
+    <div align="right">
+        <a href="/editProfile/"><button>Edit your profile</button></a>
+    </div>
+    <p>Name: {{user.name}}</p>
+    <p>Surname: {{user.surname}}</p>
+    <p>Email: {{user.email}}</p>
+
+    <h2>Мои товари: </h2>
+    <ul> <!-- ul список -->
+        <div align="right">
+            <a href="/product/add/"><button>Добавить товар</button></a>
+        </div>
+    {%for product in products%}
+    <li> <!-- li елемент списка (каждний товар) -->
+        <h3>{{product.title}} - {{product.price}}</h3>
+        <a href="/product/edit/{{product.id}}"><button>Изменить</button></a>
+        <a href="/product/delete/{{product.id}}"><button>Удалить</button></a>
+    </li>
+    {% empty %}
+        <li>Товаров нету</li>
+    {% endfor %}
+    </ul>
+
+    
+</body>
+</html>

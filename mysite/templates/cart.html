@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    {% if products %}
+        {%for product in products%}
+            <div style="padding: 15px; width: 200px; border:1px;">
+                <h3> {{ product.title }} </h3>
+                <p> {{ product.price }} </p>
+                <a href="/product/{{ product.id }}">Подробнее</a>
+            </div>
+        {%endfor%}
+        <h2>Итого: {{ total }}</h2>
+    {% else %}
+        <p>Корзина пустая!</p>
+    {% endif %}
+
+<!--
+    .product-inner:hover .actions {  
+   bottom: 0;
+}
+
+єто код за вижвежений кнопок на картинках он находиться єтот код в style.css
+-->
+
+</body>
+</html>
